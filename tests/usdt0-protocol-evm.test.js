@@ -1072,4 +1072,44 @@ describe('Usdt0ProtocolEvm', () => {
       })
     })
   })
+
+  describe('with an ethers provider already built by the wallet manager', () => {
+    // Since @tetherto/wdk-wallet-evm 1.0.0-beta.19, WalletManagerEvm builds one ethers provider and
+    // passes it to all its accounts through 'account._config.provider'.
+    test('should reuse the provider and quote a bridge operation', async () => {
+      const sharedProvider = { getNetwork: jest.fn().mockResolvedValue({ chainId: 1n }) }
+
+      account = new WalletAccountEvm(SEED, "0'/0/0", {
+        provider: 'https://mock-rpc-url.com'
+      })
+
+      account._config = { ...account._config, provider: sharedProvider }
+
+      account.getAddress = jest.fn().mockResolvedValue(USER_ADDRESS)
+
+      account.quoteSendTransaction = jest.fn()
+        .mockResolvedValueOnce({ fee: 12_345n })
+
+      tokenMock.mockReset().mockResolvedValue(TOKEN)
+
+      quoteSendMock.mockReset().mockResolvedValue({ nativeFee: 10_000n })
+
+      protocol = new Usdt0ProtocolEvm(account)
+
+      const result = await protocol.quoteBridge({
+        targetChain: 'arbitrum',
+        recipient: USER_ADDRESS,
+        token: TOKEN,
+        amount: 100
+      })
+
+      expect(sharedProvider.getNetwork).toHaveBeenCalled()
+
+      expect(result).toEqual({
+        fee: 12_345n,
+        bridgeFee: 10_000n,
+        tokenFee: 0n
+      })
+    })
+  })
 })
