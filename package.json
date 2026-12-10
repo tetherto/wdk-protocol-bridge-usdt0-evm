@@ -27,12 +27,12 @@
   },
   "dependencies": {
     "@layerzerolabs/lz-v2-utilities": "3.0.114",
-    "@tetherto/wdk-utils": "1.0.0-beta.12",
-    "@tetherto/wdk-wallet": "1.0.0-beta.13",
-    "@tetherto/wdk-wallet-evm": "1.0.0-beta.15",
-    "@tetherto/wdk-wallet-evm-erc-4337": "1.0.0-beta.11",
+    "@tetherto/wdk-utils": "1.0.0-beta.18",
+    "@tetherto/wdk-wallet": "1.0.0-beta.28",
+    "@tetherto/wdk-wallet-evm": "1.0.0-beta.29",
+    "@tetherto/wdk-wallet-evm-erc-4337": "1.0.0-beta.29",
     "@ton/core": "0.61.0",
-    "bare-node-runtime": "^1.5.2",
+    "bare-wdk-runtime": "^3.0.2",
     "ethers": "6.17.0",
     "tronweb": "6.5.2"
   },
