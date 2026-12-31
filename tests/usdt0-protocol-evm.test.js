@@ -874,6 +874,33 @@ describe('Usdt0ProtocolEvm', () => {
         expect(result.tokenFee).toBe(9_900n)
       })
 
+      test('should keep the configured bridge max token fee when a call passes undefined', async () => {
+        const protocol = new Usdt0ProtocolEvm(account, { bridgeMaxTokenFee: 9_899n })
+
+        await expect(protocol.bridge({
+          targetChain: 'ethereum',
+          recipient: USER_ADDRESS,
+          token: TOKEN,
+          amount: 100
+        }, { bridgeMaxTokenFee: undefined })).rejects.toThrow('Exceeded maximum token fee for bridge operation.')
+
+        expect(account.quoteSendTransaction).not.toHaveBeenCalled()
+        expect(account.sendTransaction).not.toHaveBeenCalled()
+      })
+
+      test('should keep the configured bridge max fee when a call passes undefined', async () => {
+        const protocol = new Usdt0ProtocolEvm(account, { bridgeMaxFee: 0 })
+
+        await expect(protocol.bridge({
+          targetChain: 'ethereum',
+          recipient: USER_ADDRESS,
+          token: TOKEN,
+          amount: 100
+        }, { bridgeMaxFee: undefined })).rejects.toThrow('Exceeded maximum fee cost for bridge operation.')
+
+        expect(account.sendTransaction).not.toHaveBeenCalled()
+      })
+
       test('should throw if the bridge fee exceeds the bridge max fee configuration', async () => {
         const OPTIONS = {
           targetChain: 'ethereum',
