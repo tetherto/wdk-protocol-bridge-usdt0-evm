@@ -178,7 +178,8 @@ export default class Usdt0ProtocolEvm extends BridgeProtocol {
     const { oftTx, approveTx, resetTx, revokeTx, bridgeFee, tokenFee } = await this._getBridgeTransactions({ ...options, amount: BigInt(options.amount) })
 
     if (this._account instanceof WalletAccountEvmErc4337) {
-      const { bridgeMaxFee, bridgeMaxTokenFee } = { ...this._config, ...config }
+      const bridgeMaxFee = config?.bridgeMaxFee ?? this._config.bridgeMaxFee
+      const bridgeMaxTokenFee = config?.bridgeMaxTokenFee ?? this._config.bridgeMaxTokenFee
 
       if (bridgeMaxTokenFee !== undefined && tokenFee > BigInt(bridgeMaxTokenFee)) {
         throw new Error('Exceeded maximum token fee for bridge operation.')
